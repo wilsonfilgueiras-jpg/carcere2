@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudo Interativo: Gramsci - Cadernos do Cárcere</title>
+    <style>
+        :root {
+            --color-primary: #2B7A8C;
+            --color-secondary: #E8A87C;
+            --color-accent: #D4534F;
+            --color-bg: #F5F1E8;
+            --color-surface: #FFFFFF;
+            --color-text: #2C3E50;
+            --color-text-light: #7F8C8D;
+            --color-success: #27AE60;
+            --color-warning: #F39C12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, var(--color-bg) 0%, #E8D5C4 100%);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1F5A6A 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--color-primary);
+            background: var(--color-surface);
+            color: var(--color-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn.active {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(43, 122, 140, 0.2);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--color-surface);
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--color-primary);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            transform: translateX(4px);
+        }
+
+        .card h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--color-text);
+            margin-bottom: 0.8rem;
+        }
+
+        .concept-box {
+            background: linear-gradient(135deg, rgba(43, 122, 140, 0.08) 0%, rgba(232, 168, 124, 0.08) 100%);
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--color-secondary);
+        }
+
+        .concept-box strong {
+            color: var(--color-primary);
+        }
+
+        .definition {
+            background: #FEF9F3;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--color-accent);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .comparison-table thead {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ECE8E3;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #F9F7F4;
+        }
+
+        .comparison-table th {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            background: #FFF3CD;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+
+        .quote-block {
+            background: var(--color-primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--color-secondary);
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .quiz-section {
+            background: white;
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border: 2px dashed var(--color-accent);
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-question label {
+            display: block;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: #F5F1E8;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-question label:hover {
+            background: #EDE8DE;
+        }
+
+        .quiz-question input[type="radio"] {
+            margin-right: 0.8rem;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #1F5A6A;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(43, 122, 140, 0.3);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 50px;
+            width: 2px;
+            height: 60px;
+            background: var(--color-primary);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            width: 40px;
+            height: 40px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            flex: 1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .timeline-content h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .key-concepts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1F5A6A 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .concept-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .concept-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--color-text-light);
+            margin-top: 3rem;
+            border-top: 1px solid #E0D7CE;
+        }
+
+        .expandable {
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .expandable-content.active {
+            max-height: 500px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            .container { padding: 1rem; }
+            .navigation { gap: 0.5rem; }
+            .nav-btn { padding: 0.6rem 1rem; font-size: 0.85rem; }
+            .key-concepts { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Cadernos do Cárcere</h1>
+        <p>Antonio Gramsci - Caderno 12 (XXIX): A História dos Intelectuais</p>
+    </header>
+
+    <div class="container">
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('resumo')">🎯 Resumo</button>
+            <button class="nav-btn" onclick="showSection('conceitos')">💡 Conceitos-Chave</button>
+            <button class="nav-btn" onclick="showSection('tipos')">🔍 Tipos de Intelectuais</button>
+            <button class="nav-btn" onclick="showSection('escola')">🏫 Sistema Educacional</button>
+            <button class="nav-btn" onclick="showSection('quiz')">❓ Verificar Aprendizado</button>
+        </div>
+
+        <!-- SEÇÃO 1: RESUMO -->
+        <div id="resumo" class="content-section active">
+            <div class="card">
+                <h3>📖 O que é este Caderno?</h3>
+                <p>O Caderno 12 do "Cadernos do Cárcere" é um dos escritos mais importantes de <strong>Antonio Gramsci</strong>, escrito em 1932 na prisão. Este texto fundacional apresenta uma análise profunda sobre:</p>
+                <div class="concept-box">
+                    <strong>Tema Central:</strong> A história e função dos intelectuais na sociedade, sua relação com as classes sociais e seu papel na conquista de poder político e cultural.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Pergunta Central de Gramsci</h3>
+                <p>Gramsci começa com uma pergunta fundamental:</p>
+                <div class="quote-block">
+                    "Os intelectuais são um grupo social autônomo e independente, ou cada grupo social tem sua própria categoria especializada de intelectuais?"
+                </div>
+                <p><strong>Sua Resposta:</strong> Cada grupo social fundamental cria seus próprios intelectuais orgânicos, embora também absorva intelectuais tradicionais preexistentes.</p>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ Ideias Principais em 3 Pontos</h3>
+                <div style="margin: 1rem 0;">
+                    <div class="concept-box">
+                        <strong>1. Intelectuais Orgânicos:</strong> São criados naturalmente por cada classe social emergente. O capitalista cria o técnico, o cientista, o organizador cultural. Estes intelectuais ganham homogeneidade e consciência de função.
+                    </div>
+                    <div class="concept-box">
+                        <strong>2. Intelectuais Tradicionais:</strong> Vêm de categorias pré-existentes (padres, aristocracia da toga, burocratas). Posicionam-se como independentes e autônomos, embora verdadeiramente servem às classes dominantes.
+                    </div>
+                    <div class="concept-box">
+                        <strong>3. Função Social:</strong> Os intelectuais exercem hegemonia (consenso) e dominação (coerção). São "prepostos" da classe dominante para organizar a sociedade civil e o Estado.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🌟 Por Que É Importante?</h3>
+                <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <li><strong>Revolucionário:</strong> Redefine quem é intelectual (não só artistas e filósofos)</li>
+                    <li><strong>Estratégico:</strong> Mostra que a luta pelo poder passa pela conquista de intelectuais</li>
+                    <li><strong>Educacional:</strong> Propõe a "escola unitária" como forma de criar novos intelectuais das classes trabalhadoras</li>
+                    <li><strong>Contemporâneo:</strong> Ainda influencia debates sobre educação, mídia e poder cultural</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 2: CONCEITOS-CHAVE -->
+        <div id="conceitos" class="content-section">
+            <div class="card">
+                <h3>💡 Definições Essenciais</h3>
+                
+                <div class="definition">
+                    <strong>Intelectual (segundo Gramsci):</strong> Não é apenas o artista ou filósofo. Todo homem que exerce funções organizativas, diretivas ou de consenso na sociedade. A distinção está não na atividade em si, mas na <strong>função social que exerce</strong>.
+                </div>
+
+                <div class="definition">
+                    <strong>Intelectual Orgânico:</strong> Elaborado naturalmente por uma classe social emergente para ganhar homogeneidade e consciência de sua função (econômica, social, política). Está intimamente ligado ao grupo que o produziu.
+                </div>
+
+                <div class="definition">
+                    <strong>Intelectual Tradicional:</strong> Herdado de períodos históricos anteriores. Sente-se autônomo e independente, cria ideologias (especialmente a filosofia idealista). Exemplos: padres, advogados, filósofos, burocratas.
+                </div>
+
+                <div class="definition">
+                    <strong>Hegemonia:</strong> O consenso "espontâneo" que a classe dominante conquista nas massas. Não é apenas força, mas convencimento cultural. Os intelectuais são fundamentais para criar este consenso.
+                </div>
+
+                <div class="definition">
+                    <strong>Sociedade Civil:</strong> O conjunto de organismos "privados" (mídia, associações, igrejas, escolas). É onde a hegemonia cultural é disputada.
+                </div>
+
+                <div class="definition">
+                    <strong>Sociedade Política (Estado):</strong> O aparelho de coerção estatal (governo, polícia, exército). Garante disciplina quando o consenso falha.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔗 Relação com Conceitos Marxistas</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Conceito</th>
+                            <th>Tradição Marxista</th>
+                            <th>Gramsci</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Base/Superestrutura</td>
+                            <td>Superestrutura apenas reflete a base econômica</td>
+                            <td>Superestrutura tem relativa autonomia e influencia a base</td>
+                        </tr>
+                        <tr>
+                            <td>Intelectuais</td>
+                            <td>Pouco enfoque</td>
+                            <td>Fundamentais para a revolução cultural e política</td>
+                        </tr>
+                        <tr>
+                            <td>Cultura</td>
+                            <td>Reflexo da luta de classes</td>
+                            <td>Campo de batalha onde o poder é conquistado</td>
+                        </tr>
+                        <tr>
+                            <td>Mudança Social</td>
+                            <td>Determinística, inevitável</td>
+                            <td>Exige luta política e intelectual consciente</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>🌍 Conceitos por Contexto</h3>
+                <div class="key-concepts">
+                    <div class="concept-card">
+                        <h4>Política</h4>
+                        <p>Os intelectuais conquistam o poder através de partidos políticos que elaboram novos intelectuais.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Economia</h4>
+                        <p>O empresário capitalista é um intelectual que organiza a produção e a sociedade.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Educação</h4>
+                        <p>A escola forma intelectuais. A "escola unitária" criaria igualdade ao treinar todos para pensar.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Cultura</h4>
+                        <p>Os intelectuais tradicionais mantêm a ideologia dominante através da filosofia e arte.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 3: TIPOS DE INTELECTUAIS -->
+        <div id="tipos" class="content-section">
+            <div class="card">
+                <h3>🔍 Os Dois Grandes Tipos</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Intelectuais Orgânicos</th>
+                            <th>Intelectuais Tradicionais</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Origem</strong></td>
+                            <td>Criados pela classe que ascende</td>
+                            <td>Herdados de períodos históricos anteriores</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vínculo de Classe</strong></td>
+                            <td>Intimamente ligado a sua classe de origem</td>
+                            <td>Sente-se "autônomo" e "independente"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consciência</strong></td>
+                            <td>Consciente de sua função política</td>
+                            <td>Crê em sua neutralidade intelectual</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Função Real</strong></td>
+                            <td>Organizar e dirigir a classe</td>
+                            <td>Justificar a ordem dominante (ser capturado pela classe)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exemplos</strong></td>
+                            <td>Técnicos industriais, operários qualificados, novos dirigentes</td>
+                            <td>Padres, filósofos (Croce), professores, advogados</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Continuidade?</strong></td>
+                            <td>Desaparece se sua classe cai</td>
+                            <td>Persiste através dos períodos (aparente continuidade)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>🏙️ Intelectuais Urbanos vs Rurais</h3>
+                
+                <div class="concept-box">
+                    <strong>Intelectuais Urbanos:</strong> Crescem com a indústria. Funcionam como "oficiais subalternos" que conectam a massa instrumental (operários) ao empresário. Muito padronizados. Confundem-se cada vez mais com o estado-maior industrial.
+                </div>
+
+                <div class="concept-box">
+                    <strong>Intelectuais Rurais:</strong> Geralmente "tradicionais" (padre, advogado, professor, notário). Ligados ao campesinato. Têm padrão de vida superior ao do camponês médio. Função político-social imensa porque mediam entre campo e Estado. O camponês vê neles um modelo de ascensão social.
+                </div>
+
+                <div class="definition">
+                    <strong>Diferença Fundamental:</strong> O intelectual urbano exerce pouca influência política direta sobre os operários. Mas o intelectual rural é essencial: o desenvolvimento das massas camponesas depende dos movimentos dos intelectuais rurais.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🇮🇹 Exemplos Históricos Gramscianos</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">1</div>
+                        <div class="timeline-content">
+                            <h4>Roma Clássica e Medieval</h4>
+                            <p>Os eclesiásticos monopolizam a intelectualidade. Posição separada da classe dominante (herança de "libertos" greco-orientais).</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">2</div>
+                        <div class="timeline-content">
+                            <h4>Europa Medieval até Absolutismo</h4>
+                            <p>Igreja perde monopólio gradualmente. Surge aristocracia da toga, administradores, cientistas não eclesiásticos. Centralização monárquica cria novos intelectuais.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">3</div>
+                        <div class="timeline-content">
+                            <h4>Itália (Fato Central)</h4>
+                            <p>Função internacional e cosmopolita dos intelectuais italianos. Causa e efeito da desagregação política da península (até 1870).</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">4</div>
+                        <div class="timeline-content">
+                            <h4>França (Modelo de Harmonia)</h4>
+                            <p>Desenvolvimento harmônico de todas as energias nacionais. Intelectuais burgueses já surgem com as primeiras células econômicas (1789). Irradiação internacional e imperialista orgânica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 4: SISTEMA EDUCACIONAL -->
+        <div id="escola" class="content-section">
+            <div class="card">
+                <h3>🏫 A Escola Unitária - A Grande Proposta</h3>
+                <p>Uma das principais contribuições de Gramsci é sua visão de uma <strong>"escola unitária"</strong> que criaria igualdade educacional e formaria novos intelectuais das classes trabalhadoras.</p>
+                
+                <div class="concept-box">
+                    <strong>Problema Atual (1932):</strong> Multiplicam-se "escolas profissionais" que <strong>perpetuam</strong> as diferenças sociais. Operário permanece operário, camponês permanece camponês. Isto é anti-democrático.
+                </div>
+
+                <div class="quote-block">
+                    "A escola tradicional era oligárquica porque destinada à nova geração dos grupos dirigentes, mas não era oligárquica pelo modo de ensino. É necessário criar um único tipo de escola preparatória que conduza o jovem até a escolha profissional, formando-o capaz de pensar, estudar, dirigir ou de controlar quem dirige."
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📚 Características da Escola Unitária</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Escola Tradicional</th>
+                            <th>Escola Unitária (Proposta)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Quem Frequenta</strong></td>
+                            <td>Apenas elites (futuro dirigentes)</td>
+                            <td>Todos! Democrática</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Objetivo</strong></td>
+                            <td>Formar dirigentes</td>
+                            <td>Formar cidadãos capacitados a dirigir OU ser dirigidos conscientemente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disciplina</strong></td>
+                            <td>Rígida, humanista (latim/grego)</td>
+                            <td>Criativa, mas com disciplina real (não libertária)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Foco</strong></td>
+                            <td>Cultura geral desinteressada</td>
+                            <td>Formação geral desinteressada + visão histórica dialética</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Último Estágio</strong></td>
+                            <td>Universidade/Academias</td>
+                            <td>Seminários, laboratórios, pesquisa criativa</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>🎓 Fases da Educação Unitária</h3>
+                <div class="concept-box">
+                    <strong>Fase 1 - Elementar:</strong> Ensino básico tradicional. Disciplina necessária. Docilidade do corpo e da mente. Formação do "conformismo dinâmico" básico.
+                </div>
+
+                <div class="concept-box">
+                    <strong>Fase 2 - Média:</strong> Continuação da educação geral. Introdução ao pensamento criativo. Método histórico-dialético. Desenvolvimento da autonomia.
+                </div>
+
+                <div class="concept-box">
+                    <strong>Fase 3 - Criativa (Final do Médio):</strong> Não significa "inventores e descobridores" mas estudantes que aprendem por esforço autônomo. Professor como orientador amigável (como na universidade ideal). Seminários, bibliotecas, laboratórios. Descobrir verdades antigas é criação se demonstra posse do método.
+                </div>
+
+                <div class="concept-box">
+                    <strong>Fase 4 - Universitária:</strong> Pesquisa especializada. Academias reorganizadas territorialmente (centros nacionais, regionais, locais) por disciplina. Integra intelectuais profissionais com "homens de produção" para pesquisa aplicada.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⚠️ Desafios da Escola Unitária</h3>
+                <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <li><strong>Elitismo Persistente:</strong> Mesmo com escola democrática, crianças de intelectuais aprendem mais facilmente (já têm hábitos familiares)</li>
+                    <li><strong>Disciplina Real:</strong> Estudar é trabalho cansativo. Deve-se resistir à tendência de "facilitar". Sem rigor não há aprendizado real</li>
+                    <li><strong>Substituir o Latim:</strong> Deve-se encontrar novos "eixos culturais" que desenvolvam a mesma visão histórica que o latim/grego faziam</li>
+                    <li><strong>Diferenças Nutricionais:</strong> Não basta escola. Dieta alimentar, ambiente familiar, condições de vida importam</li>
+                    <li><strong>Criação de Massa:**Especializada crescente pode levar a desemprego de intelectuais</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SEÇÃO 5: QUIZ -->
+        <div id="quiz" class="content-section">
+            <div class="quiz-section">
+                <h3>❓ Teste seu Aprendizado</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--color-text-light);">Responda as perguntas abaixo para verificar sua compreensão do texto:</p>
+
+                <div class="quiz-question">
+                    <p><strong>Questão 1:</strong> Qual é a pergunta central que Gramsci faz no início do Caderno 12?</p>
+                    <label><input type="radio" name="q1"> Os intelectuais são puramente artistas e filósofos</label>
+                    <label><input type="radio" name="q1"> Os intelectuais são um grupo autônomo ou cada classe tem seus próprios intelectuais?</label>
+                    <label><input type="radio" name="q1"> Como destruir a escola tradicional?</label>
+                    <label><input type="radio" name="q1"> Qual é a diferença entre inteligência e talento?</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>Questão 2:</strong> O que são intelectuais orgânicos?</p>
+                    <label><input type="radio" name="q2"> Intelectuais que nasceram naturalmente sem formação</label>
+                    <label><input type="radio" name="q2"> Intelectuais criados por uma classe social para ganhar homogeneidade e consciência</label>
+                    <label><input type="radio" name="q2"> Intelectuais que trabalham com agricultura</label>
+                    <label><input type="radio" name="q2"> Intelectuais que rejeitam toda ideologia</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>Questão 3:</strong> Qual é a principal diferença entre intelectuais urbanos e rurais?</p>
+                    <label><input type="radio" name="q3"> Intelectuais urbanos ganham mais dinheiro</label>
+                    <label><input type="radio" name="q3"> Urbanos têm influência política direta menor; rurais mediam entre camponeses e Estado com enorme influência político-social</label>
+                    <label><input type="radio" name="q3"> Rurais não existem realmente</label>
+                    <label><input type="radio" name="q3"> Urbanos trabalham em fábricas, rurais em escolas</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>Questão 4:</strong> O que Gramsci propõe com a "escola unitária"?</p>
+                    <label><input type="radio" name="q4"> Unificar todas as escolas sob um mesmo nome</label>
+                    <label><input type="radio" name="q4"> Escola única e democrática que forma cidadãos capazes de pensar, dirigir ou ser dirigidos conscientemente</label>
+                    <label><input type="radio" name="q4"> Eliminar as universidades</label>
+                    <label><input type="radio" name="q4"> Retorno total ao ensino do latim e grego</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>Questão 5:</strong> Como Gramsci define hegemonia?</p>
+                    <label><input type="radio" name="q5"> Domínio apenas pela força militar</label>
+                    <label><input type="radio" name="q5"> Consenso "espontâneo" que a classe dominante cria nas massas através dos intelectuais</label>
+                    <label><input type="radio" name="q5"> Liderança de um país sobre outros</label>
+                    <label><input type="radio" name="q5"> Controle total da mídia</label>
+                </div>
+
+                <button class="btn-primary" onclick="checkQuiz()">Verificar Respostas</button>
+                <div id="quiz-result" style="margin-top: 1.5rem;"></div>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Questões para Reflexão Profunda</h3>
+                <div class="concept-box">
+                    <strong>1.</strong> Por que Gramsci acredita que conquista intelectual é tão importante quanto conquista econômica? O que isso significa para a revolução?
+                </div>
+                <div class="concept-box">
+                    <strong>2.</strong> Você concorda que a maioria das pessoas recebe uma educação que as prepara para ser "governadas" e não para "governar"? Por quê?
+                </div>
+                <div class="concept-box">
+                    <strong>3.</strong> Como você identificaria intelectuais orgânicos em sua própria sociedade? Quem os está criando?
+                </div>
+                <div class="concept-box">
+                    <strong>4.</strong> Qual é a relevância da "escola unitária" para desigualdades educacionais atuais?
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><strong>Página Interativa de Estudo</strong></p>
+        <p>Baseada no Caderno 12 dos "Cadernos do Cárcere" de Antonio Gramsci (1932)</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Para aprofundamento, consulte sempre o texto original</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconde todas as seções
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active de todos os botões
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Mostra a seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Marca o botão como ativo
+            event.target.classList.add('active');
+        }
+
+        function checkQuiz() {
+            const answers = {
+                q1: 1, // índice 1 = segunda opção
+                q2: 1,
+                q3: 1,
+                q4: 1,
+                q5: 1
+            };
+
+            let score = 0;
+            let totalQuestions = 5;
+
+            for (let q in answers) {
+                const selectedAnswer = document.querySelector(`input[name="${q}"]:checked`);
+                if (selectedAnswer) {
+                    const options = document.querySelectorAll(`input[name="${q}"]`);
+                    let selectedIndex = Array.from(options).indexOf(selectedAnswer);
+                    if (selectedIndex === answers[q]) {
+                        score++;
+                    }
+                }
+            }
+
+            const resultDiv = document.getElementById('quiz-result');
+            const percentage = (score / totalQuestions * 100).toFixed(0);
+            
+            if (score === totalQuestions) {
+                resultDiv.innerHTML = `
+                    <div style="background: var(--color-success); color: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">🎉 Perfeito!</h4>
+                        <p>Você acertou todas as ${totalQuestions} questões! Excelente compreensão do material.</p>
+                    </div>
+                `;
+            } else if (percentage >= 80) {
+                resultDiv.innerHTML = `
+                    <div style="background: var(--color-warning); color: #2C3E50; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">✅ Muito Bom!</h4>
+                        <p>Você acertou ${score} de ${totalQuestions} (${percentage}%). Ótima compreensão!</p>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Revise as respostas incorretas.</p>
+                    </div>
+                `;
+            } else if (percentage >= 60) {
+                resultDiv.innerHTML = `
+                    <div style="background: #E8A87C; color: #2C3E50; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">📖 Bom Começo</h4>
+                        <p>Você acertou ${score} de ${totalQuestions} (${percentage}%). Releia as seções correspondentes.</p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div style="background: var(--color-accent); color: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">📚 Continue Estudando</h4>
+                        <p>Você acertou ${score} de ${totalQuestions} (${percentage}%). Recomenda-se revisar o material com atenção.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Expandir conteúdo
+        document.querySelectorAll('.expandable').forEach(element => {
+            element.addEventListener('click', function() {
+                this.nextElementSibling.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
